@@ -680,6 +680,10 @@ p {
 }
 
 
+main > section > .projects-container {
+  max-width: 1240px;
+}
+
 .container {
   position: relative;
   display: flex;
@@ -691,7 +695,7 @@ p {
 
 .container .glass {
   position: relative;
-  width: 320px;
+  width: 275px;
   min-height: 400px;
   height: auto;
   background: linear-gradient(135deg, rgba(255, 252, 242, 0.96), rgba(255, 252, 242, 0.82));
@@ -703,18 +707,18 @@ p {
   align-items: center;
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), margin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.3s ease;
   border-radius: 16px;
-  margin: 0 -45px;
+  margin: 0 -30px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: rotate(calc(var(--r) * 1deg));
   z-index: 1;
-  padding: 1.6rem 1.4rem 4rem;
+  padding: 1.6rem 1.35rem 4rem;
   text-align: center;
 }
 
 .container:hover .glass {
   transform: rotate(0deg);
-  margin: 0 12px;
+  margin: 0 8px;
 }
 
 .container .glass:hover {
@@ -754,6 +758,7 @@ p {
   fill: var(--carbon-black);
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   margin-bottom: 0.5rem;
   transition: transform 0.3s ease, fill 0.3s ease;
 }
@@ -761,6 +766,24 @@ p {
 .container .glass:hover svg {
   fill: var(--spicy-paprika);
   transform: scale(1.15);
+}
+
+.container .glass svg.workbridge-mark .wb-bg {
+  fill: var(--carbon-black);
+  transition: fill 0.3s ease;
+}
+
+.container .glass svg.workbridge-mark .wb-arc {
+  fill: none;
+  stroke: var(--floral-white);
+}
+
+.container .glass svg.workbridge-mark .wb-dot {
+  fill: var(--floral-white);
+}
+
+.container .glass:hover svg.workbridge-mark .wb-bg {
+  fill: var(--spicy-paprika);
 }
 
 .glass-content {
@@ -822,18 +845,26 @@ p {
   color: var(--carbon-black);
 }
 
+.project-links {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
 .btn-project {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  flex: 1;
   width: 100%;
-  padding: 0.65rem 1.2rem;
+  padding: 0.6rem 0.55rem;
   border-radius: 10px;
   background-color: var(--carbon-black);
   color: var(--floral-white);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: all 0.25s ease;
   border: 1px solid transparent;
@@ -845,12 +876,44 @@ p {
   box-shadow: 0 4px 16px rgba(235, 94, 40, 0.3);
 }
 
-@media (max-width: 900px) {
+.btn-project.btn-project-secondary {
+  background-color: transparent;
+  color: var(--carbon-black);
+  border-color: var(--dust-grey);
+}
+
+.btn-project.btn-project-secondary:hover {
+  background-color: var(--carbon-black);
+  color: var(--floral-white);
+  border-color: var(--carbon-black);
+  box-shadow: 0 4px 16px rgba(37, 36, 34, 0.2);
+}
+
+@media (max-width: 1200px) {
+  .container {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .container .glass,
+  .container:hover .glass {
+    margin: 0;
+    transform: rotate(0deg);
+    width: calc(50% - 1rem);
+    max-width: 340px;
+  }
+  .container .glass:hover {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@media (max-width: 720px) {
   .container {
     flex-direction: column;
+    align-items: center;
     gap: 2.5rem;
   }
-  .container .glass {
+  .container .glass,
+  .container:hover .glass {
     margin: 0 !important;
     transform: rotate(0deg) !important;
     width: 100%;
